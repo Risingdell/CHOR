@@ -48,6 +48,7 @@ It does not run hidden, save screenshots, capture arbitrary active windows, or s
 ## What each hotkey does
 
 - `HOTKEY_CAPTURE`: grabs only the configured region and OCRs it in memory (no screenshot files), then sends the text to the AI (Groq).
+- For screen captures, the AI is instructed to ignore OCR noise from navigation, sidebars, headers, footers, ads, and account controls, and focus on the question/problem plus its answer options.
 - `HOTKEY_CLIPBOARD`: reads whatever is currently on the clipboard (via `pyperclip`, so it works regardless of what copied it) and sends that text to the AI as a question. Works even if no capture region is configured.
 - Either way, in normal mode: prints the response in the terminal, opens a local window with the response and a "Copy to clipboard" button, fires a Windows notification with the response, and (if configured) sends it to Telegram.
 - In `--dry-run` mode: shows the captured/copied text in the terminal, the local window, and a Windows notification; nothing is sent externally.

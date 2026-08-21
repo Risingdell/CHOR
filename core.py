@@ -164,9 +164,13 @@ def _call_groq(config: Config, prompt: str) -> str:
 
 def ask_model(config: Config, text: str) -> str:
     prompt = (
-        "You are helping test a web application. Analyze the following OCR text from "
-        "the configured test-page region. Give a concise, practical answer. Do not "
-        "invent content that is not present.\n\nOCR text:\n" + text
+        "You are helping a tester answer a question shown on a web page. The OCR text "
+        "may contain noise from navigation bars, sidebars, headers, footers, account "
+        "menus, advertisements, timers, page labels, and repeated site text. Ignore that "
+        "noise. Identify only the actual question/problem and its answer options. Then give "
+        "a concise direct answer, naming the selected option and a short reason when useful. "
+        "Do not invent missing question text or options. If no clear question is present, "
+        "say so briefly.\n\nOCR text:\n" + text
     )
     return _call_groq(config, prompt)
 
