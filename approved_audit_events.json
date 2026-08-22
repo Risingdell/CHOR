@@ -1,0 +1,42 @@
+{
+  "process_visibility": [
+    {
+      "pid": 4242,
+      "name": "approved-proctoring-test.exe"
+    }
+  ],
+  "network_patterns": [
+    {
+      "remote_host": "198.51.100.10",
+      "remote_port": 443
+    }
+  ],
+  "screen_protection": [
+    {
+      "case_id": "approved-screen-marker",
+      "kind": "watermark"
+    }
+  ],
+  "filesystem_artifacts": [
+    {
+      "path": "D:\\bot\\validation_test_artifacts\\approved-fixture.txt",
+      "suffix": ".txt"
+    }
+  ],
+  "clipboard_access": [
+    {
+      "case_id": "approved-copy-event",
+      "action": "copy"
+    }
+  ],
+  "input_patterns": [
+    {
+      "case_id": "approved-input-pattern"
+    }
+  ],
+  "ui_elements": [
+    {
+      "title": "Authorized Proctoring Test Window"
+    }
+  ]
+}
